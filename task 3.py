@@ -1,11 +1,10 @@
 class FlatIterator:
 
-    def __init__(self, list_of_list):
-        self.list_of_list = list_of_list
-        self.stack = []
+    def __init__(self, list_of_lists):
+        self.list_of_lists = list_of_lists
 
     def __iter__(self):
-        self.current_list = self.list_of_list
+        self.current_list = self.list_of_lists
         self.index = 0
         self.stack = []
         return self
@@ -26,36 +25,26 @@ class FlatIterator:
                 self.current_list = item
                 self.index = 0
                 continue
-            else:
-                return item
 
-class FlatIterator:
+            return item
 
-    def __init__(self, list_of_list):
-        self.list_of_list = list_of_list
-        self.stack = []
+def test_3():
 
-    def __iter__(self):
-        self.current_list = self.list_of_list
-        self.index = 0
-        self.stack = []
-        return self
+    list_of_lists_2 = [
+        [['a'], ['b', 'c']],
+        ['d', 'e', [['f'], 'h'], False],
+        [1, 2, None, [[[[['!']]]]], []]
+    ]
 
-    def __next__(self):
-        while True:
-            if self.index >= len(self.current_list):
-                if not self.stack:
-                    raise StopIteration
-                self.current_list, self.index = self.stack.pop()
-                continue
+    for flat_iterator_item, check_item in zip(
+            FlatIterator(list_of_lists_2),
+            ['a', 'b', 'c', 'd', 'e', 'f', 'h', False, 1, 2, None, '!']
+    ):
 
-            item = self.current_list[self.index]
-            self.index += 1
+        assert flat_iterator_item == check_item
 
-            if isinstance(item, list):
-                self.stack.append((self.current_list, self.index))
-                self.current_list = item
-                self.index = 0
-                continue
-            else:
-                return item
+    assert list(FlatIterator(list_of_lists_2)) == ['a', 'b', 'c', 'd', 'e', 'f', 'h', False, 1, 2, None, '!']
+
+
+if __name__ == '__main__':
+    test_3()

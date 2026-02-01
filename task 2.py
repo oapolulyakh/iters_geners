@@ -2,8 +2,8 @@ import types
 
 
 def flat_generator(list_of_lists):
-    for elem_lists in list_of_lists:
-        for elem in elem_lists:
+    for sublist in list_of_lists:
+        for elem in sublist:
             yield elem
 
 

@@ -1,8 +1,7 @@
 import types
 
-
-def flat_generator(list_of_list):
-    for item in list_of_list:
+def flat_generator(list_of_lists):
+    for item in list_of_lists:
         if isinstance(item, list):
             for sub_item in flat_generator(item):
                 yield sub_item
@@ -23,9 +22,7 @@ def test_4():
     ):
 
         assert flat_iterator_item == check_item
-
     assert list(flat_generator(list_of_lists_2)) == ['a', 'b', 'c', 'd', 'e', 'f', 'h', False, 1, 2, None, '!']
-
     assert isinstance(flat_generator(list_of_lists_2), types.GeneratorType)
 
 
